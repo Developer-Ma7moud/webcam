@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<htmlتها الطبيعية هي 100% lang="ar" dir="rtl"> أو 1 حسب الص
+<head>
+    <meta charsetيغة، تم توحيدها لتكون 100="UTF-8">
+    <meta name="viewport" content="width%).
+
+---
+
+=device-width, initial-scale=1.0">
+   ### الكود الكامل النهائي
+
+```html <title>استوديو كاميرا الويب | WebCam
+<!DOCTYPE html>
+<html lang="ar" dir=" Studio</title>
+    <!-- استدrtl">
+<head>
+    <عاء خط Cairo بشكل صحيح -->
+   meta charset="UTF-8">
+    < <link href="https://fonts.googleapismeta name="viewport.com/css2?family=Cairo:wght" content="width=device-width, initial-scale=1.0">@400;600
+    <title>استوديو كام;700&display=swap"يرا الويب | Web rel="stylesheet">
+    <styleCam Studio</title>
+    <!-->
+        :root {
+            إصلاح رابط الخطوط -->
+ --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b    <link href8;
+            --border-color:="https://fonts.googleapis.com/css2?family=Cairo:wght@400 #334155;;600;700
+        }
+
+        * {
+&display=swap" rel="            box-sizing: border-box;
+stylesheet">
+    <style>
+        :root            margin: 0;
+            {
+            --bg-dark: #0f1 padding: 0;
+            font72a;-family: 'C
+            --panelairo', sans-serif-bg: #1;
+        }
+
+        bodye293b;
+            {
+            background-color: var(-- --accent: #3b82f6;bg-dark);
+            color: var
+            --(--text-main);
+            min-heightaccent-hover: #2563eb;
+: 100vh;
+            --danger: #            display: flex;
+            flexef4444;
+            --text-main: #f8-direction: column;
+        }
+
+fafc;
+        header {
+            --            background-color: var(--panel-bgtext-muted: #);
+            padding94a3b8;
+            --: 15px 30border-color: #33415px;
+            border-bottom: 5;
+        }1px solid var(--border-color);
+
+        * {
+            box-sizing: border-box;
+           
+            display: flex;
+            justify-content: space margin: 0;-between;
+            align-items: center;
+        }
+            padding: 0;
+            font-family:
+
+        header h1 {
+            'Cairo', font-size:  sans-serif;
+1.4rem        }
+
+        body;
+            display: flex;
+ {
+            background-color: var(--bg-dark);            align-items: center;
+            gap: 10px;
+
+            color: var(--text-main);
+            min-height: 100        }
+
+        .status-badge {vh;
+           
+            font-size: 0. display: flex;
+            flex-direction: column;
+       85rem;
+            padding: }
+
+        header 4px 12px; {
+            background-color: var(--panel-bg
+            border-radius: 20);
+            padding: 15px 30px;px;
+            background-color: #
+            border-bottom334155;
+: 1px solid var(--border-color);
+                       color: var display: flex;(--text-muted);
+            justify
+        }
+
+        .status-badge-content: space-between;
+            align-items:.active {
+            background-color: rgba center;
+        }
+
+        header(34, 197 h1 {
+            font-size: 1.4, 94, 0.rem;
+            display:2);
+            color: #4 flex;
+            align-items: center;ade80;
+            border:
+            gap: 10px 1px solid #22c55e;;
+        }
+
+        .status-badge {
+            font-size: 0
+        }
+
+.85rem        .studio-container {
+            display;
+            padding: 4px 12px;: grid;
+            grid-template-columns
+            border-radius: 20px;: 1fr 340
+            background-color: #33px;
+            gap: 24155;0px;
+
+            color:            padding:  var(--text-muted);
+        }
+
+20px;
+            flex:        .status-badge 1;
+            max-width:.active {
+            background-color: rgba 1600px;
+(34, 197, 94,            margin: 0 auto;
+ 0.2            width: 100%;);
+            color: #4ade8
+        }
+
+0;
+            border: 1px solid        /* منطقة العرض #22c55e; الرئيسية */
+        .stage-area {
+        }
+
+        .studio-container
+            display: flex;
+            {
+            display: grid;
+ flex-direction: column;
+            gap            grid-template-columns: 1fr 340: 15px;
+        }
+
+        .video-wrapper {
+px;
+            gap: 20px;            position: relative
+            padding: 20;
+            backgroundpx;
+            flex: 1-color: #000;
+;
+            max-width: 1600px            border-radius: 12px;
+            margin: 0 auto;
+            overflow: hidden;
+;
+            width: 100%;            aspect-ratio: 16 / 9;
+        }
+
+        .
+            border:stage-area {
+            display: flex; 2px solid var(--border-color
+            flex-direction: column;
+            gap: 15);
+            display: flex;
+px;
+        }
+
+        .            align-items: center;
+           video-wrapper {
+            justify-content: center;
+            box position: relative;
+            background-color: #0-shadow: 0 10px00;
+ 30px rgba(0,            border-radius: 12px0,0,0.5);;
+            overflow
+        }
+
+: hidden;
+            aspect        video {
+-ratio: 16 / 9;
+            width: 100%;            border: 2px solid
+            height: 100 var(--border-color);%;
+            object-fit: cover;
+            display: flex;
+            align
+            transition: transform 0.-items: center;
+            justify-content: center;
+            box2s ease;
+        }
+
+-shadow: 0 10px 30px        /* شبكة التثليث ( rgba(0,0,0,0.Grid Overlay) */
+        .grid5);
+        }-overlay {
+            position: absolute;
+
+        video {
+            inset:
+            width: 100%;
+ 0;
+            height: 10            pointer-events: none;
+           0%;
+            object-fit display: none;
+            grid-template: cover;
+            transition-columns: repeat(3, 1: transform 0.2s ease;
+        }
+
+fr);
+            grid-template-rows        .grid-overlay {: repeat(3, 1fr
+            position: absolute;
+            inset: 0);
+        }
+
+        .grid;
+            pointer-overlay.show {
+-events: none;
+            display            display: grid: none;
+;
+        }
+
+        .grid            grid-template-columns: repeat(3, 1fr-overlay div {
+            border: );
+            grid1px solid rgba(255-template-rows: repeat(3, 1fr, 255, 2);
+        }
+
+        .grid-overlay.show {55, 0.25
+            display: grid;
+       );
+        }
+
+        /* مؤشر }
+
+        .grid-overlay div { التسجيل */
+        .rec-indicator {
+            position: absolute;
+
+            border: 1px solid rgba(255, 255, 25            top: 15px;5, 0.2
+            left: 15px5);
+        }
+
+        .rec-indicator {;
+            background: rgba(0
+           , 0, 0,  position: absolute;
+            top: 15px;
+            left:0.7); 15px
+            padding: 6px 14px;;
+            background: rgba(0, 0, 0, 0.7
+            border-radius: 20px;
+           );
+            padding display: none;: 6px 14px;
+            align-items: center;
+
+            border-radius: 20px;
+                       gap: 8px;
+ display: none;
+            font-size: 0.9            align-items:rem;
+            font-weight: bold center;
+            gap: 8px;;
+            z-index: 
+            font-size: 0.9rem10;
+        }
+
+       ;
+            font .rec-indicator-weight: bold;
+            z-index: 10;.recording {
+            display: flex;
+        }
+        }
+
+        .rec
+
+        .rec-dot {
+           -indicator.recording {
+            display: flex;
+        } width: 10px;
+
+
+        .rec-dot {
+            width: 10            height: 10px;
+            background-color: var(--dangerpx;
+            height: 10px;);
+            border-radius: 5
+            background-color: var(--danger);
+            border-radius:0%;
+            animation: blink  50%;1s infinite;
+        }
+
+
+            animation: blink 1s infinite;
+        }        @keyframes blink {
+           
+
+        @keyframes blink {
+            50% { opacity:  50% { opacity: 0; }0; }
+        }
+
+       
+        }
+
+        . /* شريط الأدوات السفلي */
+action-bar {
+            background-color: var(--panel-bg);        .action-bar {
+            background-color: var(--panel-bg);
+
+            padding: 15px;
+                       padding: 15px; border-radius: 12px;
+            border
+            border-radius: 12: 1px solid var(--borderpx;
+            border: 1-color);
+            display: flex;
+px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10            display: flex;
+            flexpx;
+           -wrap: wrap;
+            gap: justify-content: center;
+        }
+
+ 10px;
+            justify        button-content: center; {
+            background-color: #334
+        }
+
+155;        button {
+            background-color: #334155;
+            color: var(--text-main);
+            color: var(--text-main
+            border: none;
+            padding: 10);
+            border: none;
+px 18px;            padding: 10px 
+            border-radius: 818px;
+            border-radiuspx;
+            cursor: pointer;: 8px;
+            cursor
+            font-size: 0.9: pointer;
+            font-size:5rem;
+            font-weight: 600 0.95rem;
+;
+            transition: all 0.2s;
+                       font-weight: 600 display: flex;
+            align;
+            transition: all 0-items: center;.2s;
+            display:
+            gap: 8px;
+        flex;
+            }
+
+        button align-items: center:hover:not(:disabled;
+            gap: 8px) {
+            background-color: #475;
+        }
+
+        button:hover569;:not(:disabled) {
+            background
+        }
+
+        button-color: #47556:disabled {
+9;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button.primary {
+                   button.primary {
+            background-color background-color: var(--accent);
+        }
+
+        button.primary:hover: var(--accent);
+        }:not(:disabled) {
+
+        button.primary:hover:not(:disabled
+            background-color: var(--accent-hover);
+       ) {
+            background-color: var }
+
+        button.danger {
+(--accent-hover);           
+        }
+
+ background-color: var(--danger);
+        button.danger        }
+
+        . {
+            background-color: var(--danger);
+       controls-panel {
+            }
+
+        /* لوحة التحكم الجانبية background-color: var */
+        .(--panel-bg);controls-panel {
+
+            border-radius: 12px            background-color: var(--panel-bg;
+            border: 1px solid);
+            border-radius: 1 var(--border-color2px;
+            border: );
+            padding: 20px;1px solid var(--border-color);
+            display: flex;
+            padding: 20px
+            flex-direction: column;
+            gap: 20px;
+            display: flex;
+;
+            max            flex-direction: column;
+           -height: calc(100vh - 10 gap: 20px;
+            max-height: calc(100px);
+            overflow-y: auto;
+0vh - 100px        }
+
+        .control-group);
+            overflow-y: auto; {
+            border-bottom
+        }
+
+        .control-group: 1px solid var(--border-color); {
+            border-bottom: 1
+            padding-bottom: 15px;
+        }
+
+px solid var(--border-color);
+            padding-bottom: 15px        .control-group:last-child {
+           ;
+        }
+
+        .control border-bottom: none;
+        }-group:last-child {
+            border-bottom
+
+        .control-group h3 {
+: none;
+            font-size: 1rem;        }
+
+       
+            margin-bottom .control-group h3 {
+           : 12px;
+            font-size: 1rem;
+ color: var(--accent);            margin-bottom: 12px
+        }
+
+        select {
+            width: 100%;;
+            color: var(--accent
+            padding: 10px);
+        }
+
+        select {;
+            border-radius: 8px;
+            width: 100
+            background-color%;
+            padding: 10: var(--bg-dark);
+            colorpx;
+            border-radius: : var(--text-main);
+            border:8px;
+ 1px solid            background-color: var(--border-color var(--bg-dark);
+            margin-bottom: 10px);
+            color;
+            outline: var(--text-main);
+           : none;
+        } border: 1
+
+        .slider-itempx solid var(-- {
+            marginborder-color);
+            margin-bottom:-bottom: 12px 10px;
+        };
+        }
+
+        .slider-header {
+            display: flex;
+
+
+        .slider-item {
+                       justify-content: space-between;
+ margin-bottom: 12px;            font-size:
+        }
+
+        .slider-header 0.85rem;
+            color: var(--text-muted {
+            display: flex;
+);
+            margin-bottom: 5px;            justify-content: space-between;
+            font-size: 0.8
+        }
+
+        input[type="range"]5rem;
+ {
+            color: var            width: 100%;
+            accent-color: var(--(--text-muted);
+            margin-bottomaccent);
+           : 5px;
+        } cursor: pointer;
+
+        input[type
+        }
+
+="range"] {        .filters-grid {
+            display: grid;
+            width: 100
+            grid-template-columns: repeat%;
+            accent-color: var(--(2, 1fr);
+            gap: 8px;
+       accent);
+            cursor: pointer; }
+
+        .
+        }
+
+        .filters-gridfilter-btn {
+            {
+            display: grid;
+ padding: 8px;
+            font-size: 0.8            grid-template-columns: repeat(2, 1fr);
+            gap5rem;
+            justify-content: center;
+        }
+
+        .: 8px;
+        }filter-btn.active {
+
+        .filter-btn {
+           
+            background-color: var padding: 8px;
+           (--accent);
+        }
+
+        . font-size: gallery-section {
+0.85            margin-top: 10px;
+       rem;
+            justify-content: center;
+        } }
+
+        .gallery
+
+        .filter-btn.active {
+            background-color:-grid {
+            var(--accent); display: grid;
+
+        }
+
+            grid-template-columns: repeat        /* معرض الصور المسجلة */
+(auto-fill, minmax(140px, 1fr));
+                   .gallery-section {
+            margin gap: 10px;
+-top: 10px;
+            margin-top:         }
+
+        .gallery-grid {10px;
+        }
+
+        .gallery-item {
+
+            display: grid;
+                       position: relative; grid-template-columns: repeat(auto-fill,
+            border-radius: 8px minmax(140px,;
+            overflow: hidden;
+            border: 1px 1fr));
+            gap: solid var(--border 10px;
+            margin-color);
+            background: #000;-top: 10px;
+        }
+
+        .gallery-item {
+        }
+
+        .gallery-item img
+            position:, .gallery-item relative;
+            video {
+            width: 1 border-radius: 8px;
+00%;
+            height:            overflow: hidden 90px;
+            border;
+            object-fit: cover;: 1px solid var(--border
+            display: block;
+       -color);
+            background: #0 }
+
+        .download-link {
+00;
+        }
+
+                   .gallery-item img display: block;
+            text, .gallery-item-align: center; video {
+            width: 1
+            background:00%;
+ var(--accent);
+            height:             color: white;90px;
+            text-decoration:
+            object-fit none;
+           : cover;
+            display: block font-size: 0.8rem;
+            padding:;
+        } 4px;
+
+        .download-link {
+            display: block;
+        }
+
+        .
+            text-align: center;
+download-link:hover {
+            background: var(--accent-hover);
+                   background: var(--accent);
+ }
+
+        @media (max-width:            color: white;
+            text 900px) {
+            .studio-container-decoration: none;
+            font-size {
+                grid: 0.8rem;
+-template-columns: 1fr;
+            }
+        }
+    </            padding: 4px;
+style>
+</head>
+        }
+
+        /*<body>
+
+<header>
+    <h Canvas مخفي للم1>🎥عالجة */
+        #captureCanvas {
+            display: استوديو كاميرا الويب none;
+        }
+
+        @</h1>
+    <span id="statusBadgemedia (max-width: 90" class="status-badge">الكام0px) {يرا متوقفة</span>
+            .studio-container {
+                grid-template-columns:
+</header>
+
+<div class="studio-container"> 1fr;
+            }
+
+    <!-- منطقة        }
+    </style>
+ العرض -->
+    <div class="stage-area"></head>
+<body>
+
+<header
+        <div class="video-wrapper>
+    <">
+           h1> <video id="webcam🎥 استوديو كاميرا الويبVideo" autoplay playsinline muted></video>
+           </h1>
+    <span <canvas id="capture id="statusBadge" class="statusCanvas" style="display:none-badge">الكام;"></canvas>
+يرا متوقفة            <div id</span>
+</header>
+
+="gridOverlay" class="grid-overlay">
+               <div class="studio-container">
+    <div></div>< <!-- منطقة العرض -->
+    <divdiv></div><div></div>
+                class="stage-area">
+        < <div></div><div></div><div class="video-wrapper">
+            <video id="webcamVideo"div></div>
+                <div></div>< autoplay playsinline muted></video>
+div></div><div></div>
+            <div id="gridOverlay" class="grid-overlay">
+                <            </div>
+            <div id="recIndicator" class="recdiv></div><div></div><div></div>
+                <div-indicator">
+                <span class="rec-dot"></span></div><div></div><div>
+                <span></div>
+                <div></ id="recTimer">00:00</span>
+           div><div></div><div></div>
+            </div>
+        </div>
+ </div>
+
+        <!-- أزرار            <div id="recIndicator" التحكم الرئيسية -->
+ class="rec-indicator">
+                       <div class="action-bar"> <span class="rec-dot"></span
+            <button>
+                < id="startBtn" classspan id="rec="primary">▶ تشغيلTimer">00:00</ الكاميرا</button>
+            <buttonspan>
+            </div>
+ id="stopBtn" disabled>⏹        </div>
+
+        <!-- أ إيقاف</button>زرار التحكم الرئيسية -->
+        <
+            <button id="snapBtn" disabled>📸div class="action-bar">
+            التقاط صورة</button> <button id="startBtn" class
+            <button id="recordBtn" disabled>⏺="primary">▶ تشغيل الكاميرا</ تسجيل فيديو</button>button>
+            <button id="
+            <buttonstopBtn" disabled>⏹ id="mirrorBtn" disabled>⇄ عكس الصورة إيقاف</button>
+            <button</button>
+            <button id="gridBtn id="snapBtn">" disabled>📸 التقاط صورة</button>⊞ شبكة
+            <button الأبعاد</button id="recordBtn>
+        </div>
+
+" disabled>⏺ تسجيل فيديو        <!-- معرض الل</button>
+قطات والتسجيل            <button idات -->="mirrorBtn"
+        <div class disabled>⇄="gallery-section">
+            <h3> عكس الصورة</button>
+📁 المخرجات واللقطات المح            <button id="gridBtn">⊞ شبكةفوظة</h3> الأبعاد</button
+            <div>
+        </ id="galleryGrid"div>
+
+        class="gallery-grid"></div>
+        <!-- معرض اللقطات والتسجيلات -->
+        <div class="gallery </div>
+    </div>
+
+    <!-- لوحة إعداد-section">
+            <h3>ات الاستوديو -->📁 المخرجات واللق
+    <aside class="controlsطات المحفوظة</h3>-panel">
+        <div class="control-group">
+            <h
+            <div id="galleryGrid" class="gallery-grid"></div>3>🔌 اختيار الكاميرا والدقة</h3>
+        </div>
+    </
+            <selectdiv>
+
+    <!-- لوحة إعدادات id="cameraSelect الاستوديو -->
+    <aside">
+                < class="controls-panel">
+        <option value="">جاري البحث عن كاميرات...</div class="control-group">
+           option>
+            </ <h3>🔌 اختيارselect>
+            <select id="resolutionSelect الكاميرا والدقة</h3>">
+                <option value="1280x72
+            <select id="cameraSelect0">HD (12">
+                <option value="">ج80x720اري البحث عن كاميرات...</option>
+            </select>
+            <)</option>
+                <option value="1920x1080">select id="resolutionSelect">
+               Full HD (19 <option value="1280x720">HD (120x1080)</option>280x720)</
+                <optionoption>
+                <option value=" value="640x480">1920SD (640xx108480)</0">Full HDoption>
+            (192 </select>
+0x1080)</option        </>
+                <div>
+
+       option value="6 <div class="control-group">40x480">SD
+            < (640h3>x480🎛️ ضبط الألوان والإضاءة</h3>)</option>
+            </select>
+        </div
+            
+            <>
+
+        <div class="slider-item">div class="control-group">
+           
+                <div class="slider-header">
+                    <h3>🎛️ <span>السطوع (Brightness ضبط الألوان والإضاءة</h3>)</span>
+                    <span
+            
+            <div class="slider id="brightVal">100%</-item">
+                <div class="span>
+                </slider-header">
+div>
+                                   <span> <input type="range"السطوع (Brightness)</span> id="brightness"
+                    <span id="brightVal min="50" max="200"">100%</span>
+ value="100">
+                           </div>
+                <input type="range" id="brightness" </div>
+
+            <div class="slider-item min="0" max="2">
+                <div class="slider-header00" value="100">
+                    <span>التبا">
+            </div>
+
+           ين (Contrast)</span> <div class="slider-item">
+
+                    <span id="contrastVal">100%</                <div class="slider-header">
+                    <span>التباينspan>
+                </div>
+                <input type="range" id (Contrast)</span>
+                   ="contrast" min="50" <span id="contrastVal">1 max="200" value="100%</span>
+                </00">
+div>
+                <input type="            </div>
+
+            <divrange" id="contrast" min=" class="slider-item">0" max="
+                <div200" class="slider-header">
+ value="100">
+                               <span>التشبع (Sat </div>
+
+            <div classuration)</="slider-item">
+                <divspan>
+                    <span id="saturateVal class="slider-header">
+                    <">100%</span>
+                </span>التشبع (Saturationdiv>
+               )</span>
+ <input type="range"                    <span id id="saturate" min="0"="saturate maxVal">10="2000%</span>" value="1
+                </div00">
+>
+                <input type="range            </div>
+
+            <" id="saturate" mindiv class="slider-item="0" max="200">
+                <div class" value="100">
+="slider-header">
+            </div>                    <span>الت
+
+            <divقريب الرقمي (Zoom)</ class="slider-item">
+                <span>
+                   div class="slider <span id="zoomVal">1.0-header">
+                    <span>التقريب الرقمي (x</span>
+                </Zoom)</span>
+                    <spandiv>
+                <input type="range id="zoomVal">1.0" id="zoom" min="1"x</span> max="3"
+                </div step="0>
+                <.1" value="1">
+input type="range            </div>
+
+           " id="zoom" min="1 <button id="reset" max="3" step="0.1" valueFiltersBtn" style="1">
+="width: 100%;            </div>
+
+            <button justify-content: center;"> id="resetFiltersBtn" style="↺ إعادة ضبط الإعدادات</width:100%; justifybutton>
+        </div>
+
+        <div class="control-group">-content:center; margin-top:5
+            <h3>🎨px;">↺ إعادة ضبط الإعدادات</button>
+        </div> فلاتر جاهزة</h3>
+            <div
+
+        <div class="control-group class="filters-grid">
+                <button">
+            <h3> class="filter-btn active" data-filter="🎨 فلاتر جاهزة</h3>
+none">طبيعي</button>            <div class="filters-grid">
+                <button
+                <button class="filter-btn class="filter-btn active" data-filter" data-filter="grayscale(100%)="none">ط">أبيض وأسبيعي</button>
+                <button class="filterود</button>-btn" data-filter
+                <button="grayscale( class="filter-btn"100%)">أبيض وأس data-filter="sepia(100ود</button>%)">كلا
+                <buttonسي class="filter-btnكي (Sepia" data-filter=")</button>
+                <buttonsepia(100%)"> class="filter-btn" data-filter="كلاسيكي</button>
+                <button class="filter-btn"contrast(150%) data-filter="contrast brightness(90(12%)0%) brightness( saturate(120%)">سينمائي11</button>
+            </0%) saturate(120div>
+        </div%)">سينمائي</button>
+    </aside>
+</div>>
+            </div>
+       
+
+<script>
+    const video = </div>
+    </aside> document.getElementById('web
+</div>
+
+<!-- عنصرcamVideo');
+    const canvas = document.getElementById('captureCanvas');
+    Canvas مخفي لمعالجة الصور -->
+ const ctx = canvas<canvas id="captureCanvas"></canvas.getContext('2d');
+    const startBtn = document>
+
+<script>
+    const.getElementById('startBtn');
+    const stopBtn = video = document.getElementById document.getElementById('stop('webcamVideoBtn');
+    const');
+    const canvas = document.getElementById('captureCanvas'); snapBtn = document.getElementById('snap
+    const ctxBtn');
+    const recordBtn = document.getElementById = canvas.getContext('2d');
+('recordBtn');
+    const mirrorBtn = document    
+    // العناصر من.getElementById('mirrorBtn');
+    const gridBtn = DOM
+    const start document.getElementById('gridBtn = document.getElementById('startBtn');Btn');
+    const resetFiltersBtn = document.getElementById('resetFilters
+    const stopBtn = document.getElementByIdBtn');
+    const cameraSelect =('stopBtn');
+    const snap document.getElementById('cameraSelect');
+    const resolutionSelect =Btn = document.getElementById('snapBtn'); document.getElementById('resolutionSelect');
+   
+    const record const statusBadge =Btn = document.getElementById document.getElementById('status('recordBtn');
+    const mirrorBadge');
+    const gridOverlay = document.getElementById('gridBtn = document.getElementById('mirrorBtn');Overlay');
+    const galleryGrid =
+    const grid document.getElementById('galleryBtn = document.getElementByIdGrid');
+    const recIndicator =('gridBtn');
+    const reset document.getElementById('recIndicator');
+   FiltersBtn = document.getElementById('resetFilters const recTimer = document.getElementById('recBtn');
+    const cameraSelect =Timer');
+
+    let currentStream = document.getElementById('cameraSelect');
+    null;
+    let isMirrored const resolutionSelect = = false;
+ document.getElementById('resolutionSelect');
+    const statusBadge =    let activePreset = 'none'; document.getElementById('statusBadge');
+   
+    let mediaRecorder = null;
+    let const gridOverlay = document.getElementById('grid recordedChunks = [];Overlay');
+    const galleryGrid =
+    let timerInterval = null;
+    document.getElementById('galleryGrid');
+    let secondsElapsed = 0;
+
+    // const recIndicator = document.getElementById('recIndicator');
+    جلب قائمة الكاميرات const recTimer = المتصلة
+    async document.getElementById('recTimer');
+
+    // متغيرات الحالة
+    let currentStream = null;
+    let isMirrored = false;
+    let activePreset = 'none';
+    let mediaRecorder = null;
+    let recordedChunks = []; function getCameras
+    let timerInterval = null;() {
+       
+    let secondsElapsed = 0 try {
+           ;
+
+    // const devices = await navigator.media جلب قائمة الكاميراتDevices.enumerateDevices المتصلة
+    async function getCam();
+            consteras() {
+ videoDevices = devices.filter(device        try {
+ => device.kind === 'video            const devices =input');
+            await navigator.mediaDevices cameraSelect.innerHTML = '';.enumerateDevices();
+            const video
+            videoDevices.forEach((device, index)Devices = devices.filter(device => device.kind => {
+                === 'videoinput');
+            camera const option = document.createElement('option');
+               Select.innerHTML = '';
+            videoDevices option.value = device.forEach((device, index) => {.deviceId;
+                option
+                const option = document.createElement('.text = device.label || `كاميرا ${index + 1}`option');
+                option.value = device.deviceId;
+;
+                camera                option.text =Select.appendChild(option);
+ device.label || `كاميرا ${index            });
+        } catch (err) {
+            + 1}`;
+                camera console.error('خطSelect.appendChild(option);
+            });
+أ في جلب الكاميرات        } catch (err) {
+:', err);
+        }
+    }
+
+    // تشغيل            console.error('خطأ في جلب البث
+    async function startCamera() {
+ الكاميرات:', err);
+        }        if (current
+    }
+
+    // تشغيل البStream) stopCamera();
+        const [widthث
+    async function startCamera(), height] = resolutionSelect.value.split('x'). {
+        if (currentStream) stopCamera();
+        
+        const [map(Number);
+        const constraints = {
+           width, height] = resolutionSelect.value video: {
+.split('x').map(Number);
+                deviceId: cameraSelect.value ? { exact:        const constraints = cameraSelect.value {
+            video } : undefined,: {
+                deviceId: cameraSelect
+                width: { ideal:.value ? { exact: cameraSelect.value width },
+                height } : undefined,
+                width:: { ideal: height }
+            },
+ { ideal: width },
+                height            audio: true: { ideal: height }
+           
+        };
+
+        try {
+            current },
+            audio: true
+       Stream = await navigator.mediaDevices.getUserMedia(con };
+
+        trystraints);
+            {
+            current video.srcObject =Stream = await navigator.mediaDevices.getUserMedia currentStream;
+            await(constraints);
+ getCameras(); // تحديث الأسماء            video.srcObject = currentStream;
+            await get بعد منح الإذن
+Cameras(); // تحديث الأسماء            statusBadge.textContent = 'البث المباشر بعد منح الإذن
+            
+            statusBadge يعمل';
+           .textContent = 'البث المباشر يعمل'; statusBadge.classList.add('active');
+            startBtn
+            statusBadge.disabled = true;.classList.add('active
+           ');
+            
+            startBtn.disabled = stopBtn.disabled = false true;
+            stopBtn.disabled =;
+            snapBtn.disabled = false false;
+            snapBtn.disabled =;
+            record false;
+           Btn.disabled = false recordBtn.disabled =;
+            mirror false;
+           Btn.disabled = false mirrorBtn.disabled =;
+        } catch (err) { false;
+        } catch (err) {
+           
+            alert(' alert('تعذرتعذر الوصول إلى الكام الوصول إلى الكاميرا. تأكد منيرا. تأكد من منح الصلاحيات أو أن الكام منح الصلاحيات أو أن الكاميرا غيريرا غير مستخدمة في تطبيق آخر.'); مستخدمة في تطبيق آخر.');
+            console.error(err);
+       
+            console.error(err);
+        }
+    } }
+    }
+
+    // إيقاف
+
+    // إيقاف البث
+ البث
+    function stopCamera()    function stopCamera {
+        if() {
+        (currentStream) if (currentStream) {
+            {
+            currentStream.getTracks(). currentStream.getTracks().forEachforEach(track => track.stop());
+           (track => track.stop video.srcObject = null;
+           ());
+            video.srcObject = null;
+            currentStream = null;
+        }
+        status currentStream = null;
+        }
+        statusBadge.textContent = 'الBadge.textContent = 'الكاميرا متوقكاميرا متوقفة';
+       فة';
+        status statusBadge.classList.remove('active');
+Badge.classList.remove('active');
+        start        
+        startBtn.disabled = false;Btn.disabled = false
+        stopBtn.disabled = true;;
+        stopBtn.disabled = true
+        snapBtn.disabled = true;;
+        snapBtn.disabled = true;
+
+        recordBtn.disabled = true;        recordBtn.disabled
+        mirrorBtn.disabled = true; = true;
+        mirror
+    }
+
+    // تطبيق الفBtn.disabled = true;
+        
+        ifلاتر والتقريب
+    function update (mediaRecorder &&VisualEffects() {
+        const b mediaRecorder.state === ' = document.getElementById('brightness').value;recording') {
+            toggleRecording();
+        const c = document.getElementById('
+        }
+    }contrast').value;
+        const s
+
+    // تطبيق الفلاتر والتقريب
+    function updateVisualEffects() {
+        const b = document.getElementById('brightness').value;
+        const c = document.getElementById('contrast').value;
+        const s = document.getElementById('saturate').value;
+        const z = document.getElementById('zoom').value;
+
+        document.getElementById('bright = document.getElementById('saturate').Val').textContent = `${b}%`;value;
+        const z = document
+        document.getElementById('contrast.getElementById('zoom').value;
+
+       Val').textContent = `${c}%`;
+        document document.getElementById('brightVal').textContent =.getElementById('saturateVal').textContent = `${s}%`;
+ `${b}%`;
+        document.getElementById        document('contrastVal')..getElementById('zoomValtextContent = `${c').textContent = `${z}x`;
+
+        //}%`;
+        document.getElementById('saturateVal').textContent = `${s إذا كان الفلتر}%`;
+        document.getElementById('zoomVal').textContent = المختار هو none ن `${z}xستخدم فقط قيم المنزلقات، وإذا`;
+
+        // إذا كان فلتر سينمائي فهو يحتوي كان هناك فلتر مس بالفعل على قيم مدمجة
+        letبق نشط (غير طبيعي presetStr = '';
+        if (active)، ندمجه أوPreset !== 'none' && !activePreset نستبدله حسب الرغبة.includes('contrast')) {
+            presetStr
+        // هنا سنجعل الفلاتر المس = activePreset;
+        } else if (activePبقة تستبدل القيم اليدويةreset.includes('contrast')) {
+ لتبسيط التجربة
+        let            // للفلتر filterString = `brightness(${b} السينمائي نتجاهل بعض المنزل%) contrast(${c}%) saturate(${s}%)قات لتطبيق الفلتر`;
+        if (activePreset !== 'none كما هو، أو يمكن دمجها
+') {
+            filterString +=            presetStr = activePreset ` ${activePreset}`;
+;
+        }
+
+        if (        }
+
+        video.style.filter =activePreset === ' filterString;
+        
+        const scaleXnone') {
+ = isMirrored ? -z :            video.style.filter = ` z;
+        video.style.transform =brightness(${b}%) contrast(${c}%) `scale(${scaleX}, ${z saturate(${s}%)`;
+       })`;
+    }
+
+    // } else {
+            التقاط صورة بنفس الفلاتر
+ video.style.filter =    function takeSnapshot() {
+        `brightness(${b} canvas.width = video.videoWidth;
+%) saturate(${s}%) ${        canvas.height = video.videoHeight;activePreset}`;
+       
+        
+        ctx.save();
+        }
+
+        const scaleX = isMirrored ? // تطبيق نفس الفلاتر الموجودة -z : z على الفيديو
+        ctx.filter = video;
+        video.style.filter;
+.style.transform = `scale(${scale        
+        if (X}, ${z})`;
+    }
+
+isMirrored) {
+            ctx.translate(canvas.width, 0);
+    // التقاط صورة            ctx.scale(-1, 1 بنفس الفلاتر);
+        }
+    function takeSnapshot()
+        
+        ctx {
+        canvas.width.drawImage(video, 0, 0 = video.videoWidth;, canvas.width, canvas.height);
+
+        canvas.height = video.videoHeight;
+        ctx.save        ctx.restore();
+
+        const data();
+        ctx.filter = video.style.filterUrl = canvas.toDataURL('image/png;
+        if (isMirrored) {
+           ');
+        addToGallery(dataUrl, 'image');
+    }
+
+    ctx.translate(canvas.width, 0);
+ // تسجيل الفيديو
+            ctx.scale(-1, 1);    function toggleRecording() {
+       
+        }
+ if (mediaRecorder        ctx.drawImage(video && mediaRecorder.state === 'recording, 0, 0, canvas.width,') {
+            mediaRecorder.stop(); canvas.height);
+        ctx.restore
+            recordBtn.textContent = '();
+
+        const data⏺ تسجيل فيديو';
+            recordUrl = canvas.toDataURL('image/png');
+Btn.classList.remove('danger');
+                   addToGallery(dataUrl, recIndicator.classList.remove '('recording');image');
+    }
+            clearInterval(timer
+
+    // تسجيلInterval);
+        الفيديو
+    function } else {
+ toggleRecording() {            recordedChunks =
+        if (mediaRecorder [];
+            media && mediaRecorder.state === 'Recorder = new Mediarecording') {Recorder(currentStream);
+            mediaRecorder.stop
+            
+            media();
+            recordRecorder.ondataavailable = e => {Btn.textContent = '⏺ تسجيل فيديو
+                if (e.data.size >';
+            recordBtn.classList.remove(' 0) recordedChunks.push(e.datadanger');
+           );
+            }; recIndicator.classList.remove
+            
+            mediaRecorder.onstop =('recording');
+            clearInterval () => {
+(timerInterval);
+        }                const blob = new Blob(recorded else {
+            recordedChunks = [];
+           Chunks, { type: 'video/web mediaRecorder = new Mediam' });
+Recorder(currentStream);                const url =
+            mediaRecorder.ondataavailable = e => {
+                URL.createObjectURL(blob);
+                addTo if (e.data.size > 0Gallery(url, 'video');
+           ) recordedChunks.push };
+            
+            mediaRecorder.start();(e.data);
+            };
+            recordBtn.textContent = '
+            mediaRecorder.onstop⏹ إيقاف التسجيل';
+            record = () => {
+               Btn.classList.add('danger');
+            const blob = new Blob(recordedChunks, { type: 'video/web recIndicator.classList.add('recording');m' });
+                const
+            
+            secondsElapsed = 0 url = URL.createObjectURL(blob;
+            recTimer.textContent = ');
+                addToGallery(url, 'video00:00';
+           ');
+            };
+            mediaRecorder timerInterval = setInterval(() => {
+.start();
+            record                secondsElapsed++;
+                const minsBtn.textContent = '⏹ إيقاف = String(Math.floor(secondsElapsed /  التسجيل';
+            recordBtn.classList.add('60)).paddangerStart(2,');
+            rec '0');
+                const secs =Indicator.classList.add('recording');
+            secondsElapsed = 0 String(secondsElapsed % 60).;
+            recpadStart(2, '0');Timer.textContent = '00:00';
+                recTimer.textContent = `${mins
+            timerInterval = setInterval(() => {
+}:${secs}`;
+            },                1000);
+        } secondsElapsed++;
+                const mins = String(Math.floor(secondsElapsed / 6
+    }
+
+    // إضافة الم0)).padStart(2, '0');خرجات للمعرض
+    function addToGallery(url, type) {
+       
+                const secs = String(secondsElapsed % 60).padStart const item = document.createElement('div');
+        item.className = 'gallery-item(2, '0');
+                rec';
+        
+        if (type ===Timer.textContent = `${mins 'image') {
+            item.innerHTML}:${secs}`;
+            }, 1000);
+        } = `
+                <img src="${
+    }
+
+url}" alt="لقطة">
+    // إضافة المخرجات للمعرض
+                   <a href="${url}" download function="webcam-snap-${Date.now addToGallery(url, type) {
+        const item = document.createElement('div()}.png"');
+        item.className = 'gallery-item';
+        if ( class="download-link">⬇ تحميل الصورة</a>
+            `;
+        }type === 'image') { else {
+            item.innerHTML = `
+            item.innerHTML = `<img src
+                <video src="${url}"="${url}" alt="لقطة"> <a controls></video>
+                <a href="${url}" href="${url}" download="webcam download="webcam-s-rec-${Date.now()}.webmnap-${Date.now()}.png" class="download-link">⬇" class="download-link"> تحميل الصورة</a>`;
+⬇ تحميل الفيديو</a>
+                   } else { `;
+        }
+        gallery
+            item.innerHTML = `<video srcGrid.prepend(item);
+    }
+
+="${url}" controls    // المستمعات للأحداث
+></video> <a href    startBtn.addEventListener('click', start="${url}" download="webcam-rec-${Date.now()}.webmCamera);
+    stopBtn.addEventListener('" class="click', stopCamera);
+    snapdownload-link">⬇ تحميل الفيديو</a>`;
+Btn.addEventListener('click', takeSnapshot);        }
+        galleryGrid.prepend
+    recordBtn(item);
+   .addEventListener('click', toggleRecording);
+    
+    mirrorBtn }
+
+    // المستمعات للأ.addEventListener('click', () => {
+حداث
+    start        isMirrored = !isMirBtn.addEventListener('click', startCamera);
+rored;
+        updateVisualEffects();    stopBtn.addEventListener('click', stopCamera);
+
+    });
+    
+    gridBtn    snapBtn.addEventListener('click', take.addEventListener('click', () => {
+Snapshot);
+           gridOverlay.classList.toggle('show'); recordBtn.addEventListener('click', toggleRecording);
+    });
+
+    ['brightness',
+    
+    mirrorBtn.addEventListener('click', () => {
+        'contrast', 'saturate', 'zoom'].forEach(id => {
+ isMirrored = !isMirrored;
+        document.getElementById(id        update).addEventListener('inputVisualEffects();
+   ', updateVisualEffects);
+    }); });
+    
+    gridBtn.addEventListener('click',
+
+    document.querySelectorAll('.filter-btn'). () => {
+forEach(btn => {
+        btn.addEventListener        gridOverlay.classList('click', ().toggle('show');
+    });
+
+    [' => {
+            document.querySelectorAll('.filter-btn').forEach(bbrightness', 'contrast', 'saturate => b.classList.remove('active'));
+', 'zoom'].forEach(id => {
+                   btn.classList.add('active');
+ document.getElementById(id).addEventListener('input            activePreset = btn.dataset.filter', updateVisualEffects;
+            updateVisualEffects();
+);
+    });
+
+    document.querySelectorAll('.filter-btn        });
+   ').forEach(btn => });
+
+    resetFiltersBtn.addEventListener(' {
+        btnclick', () =>.addEventListener('click', () => {
+ {
+        document           .getElementById('brightness').value = 100;
+ document.querySelectorAll('.filter-btn').forEach(b        document.getElementById('contrast').value = => b.classList.remove('active'));
+            btn.classList 100;
+        document.getElementById('saturate').value =.add('active');
+            active 100;
+        documentPreset = btn.dataset.filter;
+            updateVisualEffects();
+.getElementById('zoom').value = 1        });
+    });;
+        activePreset = '
+
+    resetFiltersBtn.addEventListener('click', () => {
+none';
+        
+        document.querySelectorAll('.        document.getElementById('filter-btn').forEach(b => b.classListbrightness').value = 100;
+       .remove('active'));
+        document.querySelector document.getElementById('[data-filter="('contrast').value = none"]').classList.add100;
+        document.getElementById('active');
+        
+        updateVisual('saturate').Effects();
+    });
+
+    cameravalue = 100;
+        document.getElementById('zoom').value = 1;Select.addEventListener('change', () => {
+        activeP
+        if (reset = 'none';
+        iscurrentStream) startCamera();
+    });
+
+    resolutionMirrored = false;
+        documentSelect.addEventListener('change', () => {.querySelectorAll('.filter-btn
+        if (').forEach(b =>currentStream) start b.classList.remove('activeCamera();
+    });
+
+    //'));
+        document.querySelector('[data-filter تهيئة أولية
+    getCam="none"]').classList.adderas();
+</script>
+
+</('active');
+        updateVisualEffects();
+body>
+            </html>
