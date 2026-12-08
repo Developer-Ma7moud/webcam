@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(self)">
     <title>كاميرا ويب احترافية | Webcam Studio</title>
     
-    <!-- FontAwesome للأيقونات الاحترافية -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     
     <style>
@@ -25,11 +23,12 @@
             --accent: #06b6d4;
             --dark: #0f172a;
             --darker: #020617;
-            --glass: rgba(15, 23, 42, 0.85);
-            --glass-border: rgba(99, 102, 241, 0.2);
+            --glass: rgba(15, 23, 42, 0.9);
+            --glass-border: rgba(99, 102, 241, 0.3);
             --success: #10b981;
             --warning: #f59e0b;
             --error: #ef4444;
+            --info: #3b82f6;
         }
         
         body {
@@ -40,7 +39,6 @@
             overflow-x: hidden;
         }
         
-        /* خلفية متحركة */
         .bg-animation {
             position: fixed;
             top: 0;
@@ -54,23 +52,6 @@
                 radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
         }
         
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            animation: bgMove 20s linear infinite;
-        }
-        
-        @keyframes bgMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-        
-        /* الترويسة */
         header {
             padding: 20px 30px;
             background: var(--glass);
@@ -134,6 +115,12 @@
             color: var(--error);
         }
         
+        .status-badge.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
         .status-dot {
             width: 8px;
             height: 8px;
@@ -147,7 +134,6 @@
             50% { opacity: 0.5; }
         }
         
-        /* المحتوى الرئيسي */
         main {
             padding: 30px;
             max-width: 1600px;
@@ -164,6 +150,66 @@
             .main-grid {
                 grid-template-columns: 1fr;
             }
+        }
+        
+        /* تنبيه الأمان */
+        .security-alert {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(245, 158, 11, 0.15));
+            border: 1px solid var(--error);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .security-alert.show {
+            display: flex;
+        }
+        
+        .security-alert i {
+            font-size: 24px;
+            color: var(--error);
+            margin-top: 3px;
+        }
+        
+        .security-alert h3 {
+            color: var(--error);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .security-alert p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        
+        .security-alert code {
+            background: rgba(0,0,0,0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--warning);
+        }
+        
+        .btn-fix {
+            background: var(--error);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-fix:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
         }
         
         /* قسم الكاميرا */
@@ -206,15 +252,54 @@
             justify-content: center;
             gap: 20px;
             color: #64748b;
+            text-align: center;
+            padding: 20px;
         }
         
         .video-placeholder i {
             font-size: 80px;
             opacity: 0.3;
+            margin-bottom: 10px;
+        }
+        
+        .video-placeholder h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
         }
         
         .video-placeholder p {
+            font-size: 1rem;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+        
+        .permission-btn {
+            margin-top: 15px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: #fff;
             font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+        
+        .permission-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+        
+        .permission-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
         }
         
         /* طبقة التحكم */
@@ -231,6 +316,7 @@
         .camera-info {
             display: flex;
             gap: 15px;
+            pointer-events: auto;
         }
         
         .info-pill {
@@ -244,20 +330,6 @@
             gap: 6px;
         }
         
-        .info-pill.recording {
-            color: var(--error);
-        }
-        
-        .info-pill.recording .dot {
-            animation: blink 1s infinite;
-        }
-        
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        
-        /* شريط التحكم السفلي */
         .camera-controls {
             display: flex;
             justify-content: center;
@@ -265,6 +337,7 @@
             gap: 20px;
             padding: 20px;
             background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            pointer-events: auto;
         }
         
         .control-btn {
@@ -301,10 +374,6 @@
             box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
         }
         
-        .control-btn.danger {
-            background: linear-gradient(135deg, var(--error), #dc2626);
-        }
-        
         /* شريط الأدوات */
         .toolbar {
             display: flex;
@@ -331,19 +400,20 @@
             font-family: inherit;
         }
         
-        .tool-btn:hover {
+        .tool-btn:hover:not(:disabled) {
             background: rgba(99, 102, 241, 0.2);
             border-color: var(--primary);
             transform: translateY(-2px);
         }
         
+        .tool-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
         .tool-btn.active {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             border-color: transparent;
-        }
-        
-        .tool-btn i {
-            font-size: 1.1rem;
         }
         
         /* القائمة الجانبية */
@@ -469,10 +539,6 @@
         }
         
         /* السجل */
-        .log-panel {
-            flex: 1;
-        }
-        
         .log-container {
             padding: 15px;
             max-height: 280px;
@@ -491,13 +557,10 @@
             transition: all 0.3s ease;
         }
         
-        .log-entry:hover {
-            background: rgba(255, 255, 255, 0.06);
-        }
-        
         .log-entry.success { border-right-color: var(--success); }
         .log-entry.warning { border-right-color: var(--warning); }
         .log-entry.error { border-right-color: var(--error); }
+        .log-entry.info { border-right-color: var(--info); }
         
         .log-icon {
             width: 32px;
@@ -510,7 +573,7 @@
             flex-shrink: 0;
         }
         
-        .log-entry.info .log-icon { background: rgba(99, 102, 241, 0.2); color: var(--primary); }
+        .log-entry.info .log-icon { background: rgba(59, 130, 246, 0.2); color: var(--info); }
         .log-entry.success .log-icon { background: rgba(16, 185, 129, 0.2); color: var(--success); }
         .log-entry.warning .log-icon { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
         .log-entry.error .log-icon { background: rgba(239, 68, 68, 0.2); color: var(--error); }
@@ -527,6 +590,130 @@
         .log-content time {
             font-size: 0.75rem;
             color: #64748b;
+        }
+        
+        /* العداد */
+        .gallery-count {
+            background: var(--primary);
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* تأثير الفلاش */
+        .flash {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .flash.active {
+            animation: flashAnim 0.3s ease;
+        }
+        
+        @keyframes flashAnim {
+            0% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+        
+        /* التنبيهات */
+        .toast {
+            position: fixed;
+            top: 100px;
+            left: 30px;
+            padding: 16px 24px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(-150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 200;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success { border-right: 4px solid var(--success); }
+        .toast.error { border-right: 4px solid var(--error); }
+        .toast.warning { border-right: 4px solid var(--warning); }
+        
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        /* عداد التقاط */
+        .capture-countdown {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 40px var(--primary);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .capture-countdown.active {
+            animation: countDown 1s ease;
+        }
+        
+        @keyframes countDown {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1.5); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        /* تبديل الكاميرا */
+        .camera-switch {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            pointer-events: auto;
+        }
+        
+        .camera-switch-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .camera-switch-btn:hover {
+            background: var(--primary);
+            transform: rotate(180deg);
         }
         
         /* معاينة الصورة */
@@ -610,133 +797,11 @@
         .modal-btn:hover {
             transform: translateY(-3px);
         }
-        
-        /* العداد */
-        .gallery-count {
-            background: var(--primary);
-            color: #fff;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-        
-        /* تأثير الفلاش */
-        .flash {
-            position: absolute;
-            inset: 0;
-            background: #fff;
-            opacity: 0;
-            pointer-events: none;
-        }
-        
-        .flash.active {
-            animation: flashAnim 0.3s ease;
-        }
-        
-        @keyframes flashAnim {
-            0% { opacity: 0.8; }
-            100% { opacity: 0; }
-        }
-        
-        /* التنبيهات */
-        .toast {
-            position: fixed;
-            top: 100px;
-            left: 30px;
-            padding: 16px 24px;
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transform: translateX(-150%);
-            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 200;
-        }
-        
-        .toast.show {
-            transform: translateX(0);
-        }
-        
-        .toast.success { border-right-color: var(--success); border-right-width: 4px; }
-        .toast.error { border-right-color: var(--error); border-right-width: 4px; }
-        
-        /* شريط التمرير المخصص */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
-        }
-        
-        /* عداد التقاط */
-        .capture-countdown {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 120px;
-            font-weight: 800;
-            color: #fff;
-            text-shadow: 0 0 40px var(--primary);
-            opacity: 0;
-            pointer-events: none;
-        }
-        
-        .capture-countdown.active {
-            animation: countDown 1s ease;
-        }
-        
-        @keyframes countDown {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(1.5); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
-        }
-        
-        /* تبديل الكاميرا */
-        .camera-switch {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-        }
-        
-        .camera-switch-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(10px);
-            color: #fff;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .camera-switch-btn:hover {
-            background: var(--primary);
-            transform: rotate(180deg);
-        }
     </style>
 </head>
 <body>
     <div class="bg-animation"></div>
     
-    <!-- الترويسة -->
     <header>
         <div class="logo">
             <div class="logo-icon">
@@ -753,58 +818,69 @@
         </div>
     </header>
     
-    <!-- المحتوى الرئيسي -->
     <main>
+        <!-- تنبيه الأمان -->
+        <div class="security-alert" id="securityAlert">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+                <h3>تنبيه: بروتوكول غير آمن</h3>
+                <p>
+                    أنت تفتح الملف مباشرة من الجهاز (<code>file://</code>). المتصفحات الحديثة تمنع الوصول للكاميرا في هذه الحالة.
+                    <br><br>
+                    <strong>الحلول:</strong><br>
+                    1. ارفع الملف على <strong>GitHub Pages</strong> (مجاني + HTTPS)<br>
+                    2. استخدم <strong>Live Server</strong> في VS Code<br>
+                    3. شغل سيرفر محلي: <code>python -m http.server 8000</code>
+                </p>
+                <button class="btn-fix" onclick="window.open('https://pages.github.com/', '_blank')">
+                    <i class="fa-brands fa-github"></i> رفع على GitHub Pages
+                </button>
+            </div>
+        </div>
+
         <div class="main-grid">
-            <!-- قسم الكاميرا -->
             <section class="camera-section">
                 <div class="camera-container">
                     <div class="video-wrapper">
-                        <video id="video" autoplay playsinline></video>
+                        <video id="video" autoplay playsinline muted></video>
                         
-                        <!-- رسالة عند عدم تشغيل الكاميرا -->
                         <div class="video-placeholder" id="placeholder">
-                            <i class="fa-solid fa-video-slash"></i>
-                            <p>اضغط على زر التشغيل لبدء الكاميرا</p>
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <h3>إذن الوصول للكاميرا مطلوب</h3>
+                            <p>اضغط على الزر أدناه للسماح بالوصول للكاميرا. لن يتم تسجيل أي بيانات على السيرفر.</p>
+                            <button class="permission-btn" id="permissionBtn">
+                                <i class="fa-solid fa-camera"></i>
+                                السماح بالوصول للكاميرا
+                            </button>
                         </div>
                         
-                        <!-- تأثير الفلاش -->
                         <div class="flash" id="flash"></div>
-                        
-                        <!-- عداد التقاط -->
                         <div class="capture-countdown" id="countdown">3</div>
                         
-                        <!-- طبقة التحكم -->
                         <div class="camera-overlay">
                             <div class="camera-info">
                                 <div class="info-pill" id="resolutionPill" style="display: none;">
                                     <i class="fa-solid fa-expand"></i>
                                     <span id="resolution">-- x --</span>
                                 </div>
-                                <div class="info-pill" id="fpsPill" style="display: none;">
-                                    <i class="fa-solid fa-gauge"></i>
-                                    <span id="fps">-- FPS</span>
-                                </div>
                             </div>
                             
-                            <!-- تبديل الكاميرا -->
-                            <div class="camera-switch">
+                            <div class="camera-switch" style="display: none;" id="cameraSwitch">
                                 <button class="camera-switch-btn" id="switchCamera" title="تبديل الكاميرا">
                                     <i class="fa-solid fa-rotate"></i>
                                 </button>
                             </div>
                             
-                            <!-- شريط التحكم -->
                             <div class="camera-controls">
-                                <button class="control-btn" id="rotateLeft" title="تدوير لليسار (◄)">
+                                <button class="control-btn" id="rotateLeft" title="تدوير لليسار (←)" disabled>
                                     <i class="fa-solid fa-rotate-left"></i>
                                 </button>
                                 
-                                <button class="control-btn primary" id="startBtn" title="تشغيل الكاميرا">
+                                <button class="control-btn primary" id="toggleCameraBtn" title="تشغيل/إيقاف الكاميرا" disabled>
                                     <i class="fa-solid fa-power-off"></i>
                                 </button>
                                 
-                                <button class="control-btn" id="rotateRight" title="تدوير لليمين (►)">
+                                <button class="control-btn" id="rotateRight" title="تدوير لليمين (→)" disabled>
                                     <i class="fa-solid fa-rotate-right"></i>
                                 </button>
                             </div>
@@ -812,24 +888,23 @@
                     </div>
                 </div>
                 
-                <!-- شريط الأدوات -->
                 <div class="toolbar">
                     <button class="tool-btn" id="captureBtn" disabled>
                         <i class="fa-solid fa-camera"></i>
-                        <span>التقاط صورة</span>
+                        <span>التقاط صورة (Space)</span>
                     </button>
                     
-                    <button class="tool-btn" id="timerBtn">
+                    <button class="tool-btn" id="timerBtn" disabled>
                         <i class="fa-solid fa-hourglass-start"></i>
                         <span>مؤقت 3 ثواني</span>
                     </button>
                     
-                    <button class="tool-btn" id="mirrorBtn">
+                    <button class="tool-btn" id="mirrorBtn" disabled>
                         <i class="fa-solid fa-left-right"></i>
                         <span>عكس المرآة</span>
                     </button>
                     
-                    <button class="tool-btn" id="fullscreenBtn">
+                    <button class="tool-btn" id="fullscreenBtn" disabled>
                         <i class="fa-solid fa-expand"></i>
                         <span>ملء الشاشة</span>
                     </button>
@@ -841,9 +916,7 @@
                 </div>
             </section>
             
-            <!-- القائمة الجانبية -->
             <aside class="sidebar">
-                <!-- معرض الصور -->
                 <div class="panel">
                     <div class="panel-header">
                         <h3>
@@ -860,8 +933,7 @@
                     <div class="gallery" id="gallery"></div>
                 </div>
                 
-                <!-- السجل -->
-                <div class="panel log-panel">
+                <div class="panel">
                     <div class="panel-header">
                         <h3>
                             <i class="fa-solid fa-clock-rotate-left"></i>
@@ -871,23 +943,12 @@
                             <i class="fa-solid fa-eraser"></i>
                         </button>
                     </div>
-                    <div class="log-container" id="logContainer">
-                        <div class="log-entry info">
-                            <div class="log-icon">
-                                <i class="fa-solid fa-info"></i>
-                            </div>
-                            <div class="log-content">
-                                <p>تم تحميل التطبيق بنجاح</p>
-                                <time>Just now</time>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="log-container" id="logContainer"></div>
                 </div>
             </aside>
         </div>
     </main>
     
-    <!-- نافذة المعاينة -->
     <div class="modal" id="previewModal">
         <div class="modal-content">
             <button class="modal-close" id="modalClose">
@@ -897,7 +958,7 @@
             <div class="modal-actions">
                 <button class="modal-btn download" id="modalDownload">
                     <i class="fa-solid fa-download"></i>
-                    تحميل الصورة
+                    تحميل
                 </button>
                 <button class="modal-btn delete" id="modalDelete">
                     <i class="fa-solid fa-trash"></i>
@@ -907,7 +968,6 @@
         </div>
     </div>
     
-    <!-- التنبيهات -->
     <div class="toast" id="toast">
         <i class="fa-solid fa-circle-check"></i>
         <span id="toastMessage">تم بنجاح!</span>
@@ -917,20 +977,16 @@
         // عناصر DOM
         const video = document.getElementById('video');
         const placeholder = document.getElementById('placeholder');
-        const startBtn = document.getElementById('startBtn');
+        const permissionBtn = document.getElementById('permissionBtn');
+        const toggleCameraBtn = document.getElementById('toggleCameraBtn');
         const captureBtn = document.getElementById('captureBtn');
         const rotateLeft = document.getElementById('rotateLeft');
         const rotateRight = document.getElementById('rotateRight');
+        const securityAlert = document.getElementById('securityAlert');
         const gallery = document.getElementById('gallery');
         const logContainer = document.getElementById('logContainer');
         const statusBadge = document.getElementById('statusBadge');
         const statusText = document.getElementById('statusText');
-        const resolutionPill = document.getElementById('resolutionPill');
-        const resolution = document.getElementById('resolution');
-        const fpsPill = document.getElementById('fpsPill');
-        const previewModal = document.getElementById('previewModal');
-        const previewImage = document.getElementById('previewImage');
-        const galleryCount = document.getElementById('galleryCount');
         const toast = document.getElementById('toast');
         
         // متغيرات الحالة
@@ -939,11 +995,25 @@
         let rotation = 0;
         let mirror = false;
         let useTimer = false;
-        let currentCamera = 'user'; // 'user' أو 'environment'
+        let currentCamera = 'user';
         let capturedImages = [];
         let selectedImageIndex = -1;
+        let hasPermission = false;
         
-        // التخزين المؤقت (Session Storage)
+        // فحص البروتوكول
+        function checkSecurity() {
+            if (window.location.protocol === 'file:') {
+                securityAlert.classList.add('show');
+                log('تحذير: المفتوح من ملف محلي (غير آمن)', 'warning');
+                return false;
+            }
+            if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+                log('تحذير: يفضل استخدام HTTPS للكاميرا', 'warning');
+            }
+            return true;
+        }
+        
+        // التخزين المؤقت
         const Storage = {
             save(key, data) {
                 try {
@@ -952,7 +1022,6 @@
                     log('فشل الحفظ في التخزين المؤقت', 'error');
                 }
             },
-            
             load(key, defaultValue = []) {
                 try {
                     const data = sessionStorage.getItem(key);
@@ -960,100 +1029,129 @@
                 } catch (e) {
                     return defaultValue;
                 }
-            },
-            
-            clear(key) {
-                sessionStorage.removeItem(key);
             }
         };
         
-        // تحميل الصور المحفوظة
         function loadSavedImages() {
             capturedImages = Storage.load('webcam_images', []);
             updateGallery();
-            log(`تم تحميل ${capturedImages.length} صورة من التخزين المؤقت`, 'info');
         }
         
-        // حفظ الصور
         function saveImages() {
             Storage.save('webcam_images', capturedImages);
         }
         
-        // إضافة سجل
         function log(message, type = 'info') {
             const entry = document.createElement('div');
             entry.className = `log-entry ${type}`;
-            
             const icons = {
                 info: 'fa-info',
                 success: 'fa-check',
                 warning: 'fa-triangle-exclamation',
                 error: 'fa-circle-xmark'
             };
-            
-            const now = new Date().toLocaleTimeString('ar-SA', {
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            });
-            
+            const now = new Date().toLocaleTimeString('ar-SA');
             entry.innerHTML = `
-                <div class="log-icon">
-                    <i class="fa-solid ${icons[type]}"></i>
-                </div>
+                <div class="log-icon"><i class="fa-solid ${icons[type]}"></i></div>
                 <div class="log-content">
                     <p>${message}</p>
                     <time>${now}</time>
                 </div>
             `;
-            
             logContainer.insertBefore(entry, logContainer.firstChild);
         }
         
-        // عرض تنبيه
         function showToast(message, type = 'success') {
             const icons = {
                 success: 'fa-circle-check',
-                error: 'fa-circle-xmark'
+                error: 'fa-circle-xmark',
+                warning: 'fa-triangle-exclamation'
             };
-            
             toast.className = `toast ${type}`;
             toast.querySelector('i').className = `fa-solid ${icons[type]}`;
             document.getElementById('toastMessage').textContent = message;
-            
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3000);
         }
         
-        // تحديث حالة الكاميرا
         function updateStatus(active) {
             isCameraActive = active;
             statusBadge.className = active ? 'status-badge' : 'status-badge offline';
             statusText.textContent = active ? 'الكاميرا تعمل' : 'الكاميرا متوقفة';
-            
-            startBtn.innerHTML = active 
-                ? '<i class="fa-solid fa-stop"></i>' 
-                : '<i class="fa-solid fa-power-off"></i>';
+            toggleCameraBtn.innerHTML = active ? '<i class="fa-solid fa-stop"></i>' : '<i class="fa-solid fa-power-off"></i>';
+            toggleCameraBtn.classList.toggle('danger', active);
             
             captureBtn.disabled = !active;
-            captureBtn.classList.toggle('active', active);
+            rotateLeft.disabled = !active;
+            rotateRight.disabled = !active;
+            document.getElementById('fullscreenBtn').disabled = !active;
             
-            placeholder.style.display = active ? 'none' : 'flex';
-            resolutionPill.style.display = active ? 'flex' : 'none';
-            fpsPill.style.display = active ? 'flex' : 'none';
+            document.getElementById('resolutionPill').style.display = active ? 'flex' : 'none';
+            document.getElementById('cameraSwitch').style.display = active ? 'block' : 'none';
         }
         
-        // تشغيل/إيقاف الكاميرا
-        async function toggleCamera() {
-            if (isCameraActive) {
-                stopCamera();
-            } else {
+        // طلب الإذن
+        async function requestPermission() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                log('المتصفح لا يدعم الوصول للكاميرا', 'error');
+                showToast('المتصفح غير مدعوم', 'error');
+                return false;
+            }
+            
+            try {
+                log('جاري طلب إذن الكاميرا...', 'info');
+                
+                // طلب الإذن مؤقتاً فقط للتحقق
+                const testStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                testStream.getTracks().forEach(track => track.stop());
+                
+                hasPermission = true;
+                log('تم منح إذن الكاميرا بنجاح', 'success');
+                showToast('تم السماح بالوصول للكاميرا!');
+                
+                // إخفاء الـ placeholder وإظهار زر التشغيل
+                placeholder.style.display = 'none';
+                toggleCameraBtn.disabled = false;
+                document.getElementById('timerBtn').disabled = false;
+                document.getElementById('mirrorBtn').disabled = false;
+                
+                // تفعيل الكاميرا تلقائياً
                 await startCamera();
+                
+                return true;
+            } catch (err) {
+                hasPermission = false;
+                let msg = '';
+                let type = 'error';
+                
+                switch(err.name) {
+                    case 'NotAllowedError':
+                    case 'PermissionDeniedError':
+                        msg = 'تم رفض إذن الكاميرا. يرجى السماح من إعدادات المتصفح.';
+                        break;
+                    case 'NotFoundError':
+                        msg = 'لم يتم العثور على كاميرا متصلة بالجهاز.';
+                        break;
+                    case 'NotReadableError':
+                        msg = 'الكاميرا مستخدمة من قبل تطبيق آخر.';
+                        type = 'warning';
+                        break;
+                    default:
+                        msg = `خطأ: ${err.message}`;
+                }
+                
+                log(msg, type);
+                showToast(msg, type);
+                return false;
             }
         }
         
-        // تشغيل الكاميرا
         async function startCamera() {
+            if (!hasPermission) {
+                await requestPermission();
+                return;
+            }
+            
             try {
                 const constraints = {
                     video: {
@@ -1068,19 +1166,17 @@
                 video.srcObject = stream;
                 
                 video.onloadedmetadata = () => {
-                    resolution.textContent = `${video.videoWidth} x ${video.videoHeight}`;
+                    document.getElementById('resolution').textContent = `${video.videoWidth} x ${video.videoHeight}`;
                     updateStatus(true);
-                    log('تم تشغيل الكاميرا بنجاح', 'success');
-                    showToast('الكاميرا تعمل الآن');
+                    log(`الكاميرا تعمل بدقة ${video.videoWidth}x${video.videoHeight}`, 'success');
                 };
                 
             } catch (err) {
                 log(`خطأ في تشغيل الكاميرا: ${err.message}`, 'error');
-                showToast('تعذر الوصول للكاميرا', 'error');
+                showToast('فشل تشغيل الكاميرا', 'error');
             }
         }
         
-        // إيقاف الكاميرا
         function stopCamera() {
             if (stream) {
                 stream.getTracks().forEach(track => track.stop());
@@ -1091,40 +1187,79 @@
             log('تم إيقاف الكاميرا', 'warning');
         }
         
-        // تبديل الكاميرا (أمامية/خلفية)
+        function toggleCamera() {
+            if (isCameraActive) {
+                stopCamera();
+            } else {
+                startCamera();
+            }
+        }
+        
         async function switchCamera() {
             currentCamera = currentCamera === 'user' ? 'environment' : 'user';
             if (isCameraActive) {
                 stopCamera();
                 await startCamera();
             }
-            log(`تم التبديل للكاميرا ${currentCamera === 'user' ? 'الأمامية' : 'الخلفية'}`, 'info');
         }
         
-        // تدوير الفيديو
-        function rotateVideo(direction) {
-            rotation += direction * 90;
-            updateVideoTransform();
-            log(`تم تدوير الصورة ${direction > 0 ? 'لليمين' : 'لليسار'} 90°`, 'info');
+        function rotateVideo(dir) {
+            rotation += dir * 90;
+            updateTransform();
         }
         
-        // عكس المرآة
         function toggleMirror() {
             mirror = !mirror;
-            updateVideoTransform();
-            log(mirror ? 'تم تفعيل عكس المرآة' : 'تم إلغاء عكس المرآة', 'info');
+            updateTransform();
         }
         
-        // تحديث تحويل الفيديو
-        function updateVideoTransform() {
+        function updateTransform() {
             const scaleX = mirror ? -1 : 1;
             video.style.transform = `rotate(${rotation}deg) scaleX(${scaleX})`;
         }
         
-        // التقاط صورة
+        async function countdownCapture() {
+            const countdown = document.getElementById('countdown');
+            for (let i = 3; i > 0; i--) {
+                countdown.textContent = i;
+                countdown.classList.add('active');
+                await new Promise(r => setTimeout(r, 800));
+                countdown.classList.remove('active');
+                await new Promise(r => setTimeout(r, 200));
+            }
+            takePhoto();
+        }
+        
+        function takePhoto() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            
+            ctx.translate(canvas.width/2, canvas.height/2);
+            ctx.rotate(rotation * Math.PI/180);
+            ctx.scale(mirror ? -1 : 1, 1);
+            ctx.translate(-canvas.width/2, -canvas.height/2);
+            ctx.drawImage(video, 0, 0);
+            
+            document.getElementById('flash').classList.add('active');
+            setTimeout(() => document.getElementById('flash').classList.remove('active'), 300);
+            
+            const img = {
+                id: Date.now(),
+                src: canvas.toDataURL('image/jpeg', 0.9),
+                time: new Date().toLocaleTimeString('ar-SA', {hour: '2-digit', minute: '2-digit'})
+            };
+            
+            capturedImages.unshift(img);
+            saveImages();
+            updateGallery();
+            log('تم التقاط صورة جديدة', 'success');
+            showToast('تم حفظ الصورة');
+        }
+        
         async function captureImage() {
             if (!isCameraActive) return;
-            
             if (useTimer) {
                 await countdownCapture();
             } else {
@@ -1132,160 +1267,65 @@
             }
         }
         
-        // عداد التقاط
-        function countdownCapture() {
-            return new Promise(resolve => {
-                const countdown = document.getElementById('countdown');
-                let count = 3;
-                
-                const interval = setInterval(() => {
-                    countdown.textContent = count;
-                    countdown.classList.add('active');
-                    
-                    setTimeout(() => countdown.classList.remove('active'), 800);
-                    
-                    count--;
-                    if (count < 0) {
-                        clearInterval(interval);
-                        takePhoto();
-                        resolve();
-                    }
-                }, 1000);
-            });
-        }
-        
-        // التقاط الصورة الفعلي
-        function takePhoto() {
-            const canvas = document.createElement('canvas');
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            
-            const ctx = canvas.getContext('2d');
-            
-            // تطبيق نفس التحويلات على Canvas
-            ctx.translate(canvas.width / 2, canvas.height / 2);
-            ctx.rotate(rotation * Math.PI / 180);
-            ctx.scale(mirror ? -1 : 1, 1);
-            ctx.translate(-canvas.width / 2, -canvas.height / 2);
-            
-            ctx.drawImage(video, 0, 0);
-            
-            // تأثير الفلاش
-            const flash = document.getElementById('flash');
-            flash.classList.add('active');
-            setTimeout(() => flash.classList.remove('active'), 300);
-            
-            // حفظ الصورة
-            const imageData = {
-                id: Date.now(),
-                src: canvas.toDataURL('image/jpeg', 0.9),
-                timestamp: new Date().toLocaleString('ar-SA'),
-                rotation: rotation,
-                mirrored: mirror
-            };
-            
-            capturedImages.unshift(imageData);
-            saveImages();
-            updateGallery();
-            
-            log('تم التقاط صورة جديدة', 'success');
-            showToast('تم حفظ الصورة');
-        }
-        
-        // تحديث المعرض
         function updateGallery() {
             gallery.innerHTML = '';
-            galleryCount.textContent = capturedImages.length;
+            document.getElementById('galleryCount').textContent = capturedImages.length;
             document.getElementById('downloadAllBtn').disabled = capturedImages.length === 0;
             
-            capturedImages.forEach((img, index) => {
+            capturedImages.forEach((img, idx) => {
                 const item = document.createElement('div');
                 item.className = 'gallery-item';
                 item.innerHTML = `
-                    <img src="${img.src}" alt="صورة ${index + 1}" loading="lazy">
-                    <time>${new Date(img.id).toLocaleTimeString('ar-SA', {hour: '2-digit', minute: '2-digit'})}</time>
+                    <img src="${img.src}" loading="lazy">
+                    <time>${img.time}</time>
                     <div class="gallery-item-overlay">
-                        <button class="icon-btn" onclick="event.stopPropagation(); downloadImage(${index})">
+                        <button class="icon-btn" onclick="event.stopPropagation(); downloadImg(${idx})">
                             <i class="fa-solid fa-download"></i>
                         </button>
-                        <button class="icon-btn" onclick="event.stopPropagation(); deleteImage(${index})">
+                        <button class="icon-btn" onclick="event.stopPropagation(); deleteImg(${idx})">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
                 `;
-                item.onclick = () => openPreview(index);
+                item.onclick = () => openPreview(idx);
                 gallery.appendChild(item);
             });
         }
         
-        // فتح معاينة
-        function openPreview(index) {
-            selectedImageIndex = index;
-            previewImage.src = capturedImages[index].src;
-            previewModal.classList.add('active');
+        function openPreview(idx) {
+            selectedImageIndex = idx;
+            document.getElementById('previewImage').src = capturedImages[idx].src;
+            document.getElementById('previewModal').classList.add('active');
         }
         
-        // إغلاق المعاينة
         function closePreview() {
-            previewModal.classList.remove('active');
+            document.getElementById('previewModal').classList.remove('active');
             selectedImageIndex = -1;
         }
         
-        // تحميل صورة واحدة
-        function downloadImage(index) {
-            const img = capturedImages[index];
+        function downloadImg(idx) {
             const link = document.createElement('a');
-            link.download = `webcam_${new Date(img.id).toISOString().slice(0,19).replace(/[-:]/g,'')}.jpg`;
-            link.href = img.src;
+            link.download = `webcam_${Date.now()}.jpg`;
+            link.href = capturedImages[idx].src;
             link.click();
-            log('تم تحميل الصورة', 'success');
         }
         
-        // حذف صورة
-        function deleteImage(index) {
-            capturedImages.splice(index, 1);
+        function deleteImg(idx) {
+            capturedImages.splice(idx, 1);
             saveImages();
             updateGallery();
-            
-            if (selectedImageIndex === index) {
-                closePreview();
-            }
-            
+            if (selectedImageIndex === idx) closePreview();
             log('تم حذف الصورة', 'warning');
-            showToast('تم حذف الصورة');
         }
         
-        // تحميل كل الصور
-        function downloadAllImages() {
-            capturedImages.forEach((img, i) => {
-                setTimeout(() => downloadImage(i), i * 200);
-            });
+        function downloadAll() {
+            capturedImages.forEach((_, i) => setTimeout(() => downloadImg(i), i * 300));
             log('جاري تحميل جميع الصور...', 'info');
         }
         
-        // مسح المعرض
-        function clearGallery() {
-            if (!capturedImages.length) return;
-            if (!confirm('هل أنت متأكد من مسح جميع الصور؟')) return;
-            
-            capturedImages = [];
-            saveImages();
-            updateGallery();
-            log('تم مسح جميع الصور', 'warning');
-            showToast('تم مسح المعرض');
-        }
-        
-        // ملء الشاشة
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                video.requestFullscreen?.() || video.webkitRequestFullscreen?.();
-            } else {
-                document.exitFullscreen?.() || document.webkitExitFullscreen?.();
-            }
-        }
-        
-        // أحداث النقر
-        startBtn.onclick = toggleCamera;
+        // الأحداث
+        permissionBtn.onclick = requestPermission;
+        toggleCameraBtn.onclick = toggleCamera;
         captureBtn.onclick = captureImage;
         rotateLeft.onclick = () => rotateVideo(-1);
         rotateRight.onclick = () => rotateVideo(1);
@@ -1293,52 +1333,45 @@
         document.getElementById('timerBtn').onclick = function() {
             useTimer = !useTimer;
             this.classList.toggle('active', useTimer);
-            log(useTimer ? 'تم تفعيل المؤقت 3 ثواني' : 'تم إلغاء المؤقت', 'info');
         };
         document.getElementById('mirrorBtn').onclick = toggleMirror;
-        document.getElementById('fullscreenBtn').onclick = toggleFullscreen;
-        document.getElementById('downloadAllBtn').onclick = downloadAllImages;
-        document.getElementById('clearGallery').onclick = clearGallery;
+        document.getElementById('fullscreenBtn').onclick = () => video.requestFullscreen?.();
+        document.getElementById('downloadAllBtn').onclick = downloadAll;
+        document.getElementById('clearGallery').onclick = () => {
+            if (confirm('مسح جميع الصور؟')) {
+                capturedImages = [];
+                saveImages();
+                updateGallery();
+                log('تم مسح المعرض', 'warning');
+            }
+        };
         document.getElementById('clearLog').onclick = () => {
             logContainer.innerHTML = '';
             log('تم مسح السجل', 'info');
         };
-        
-        // أحداث النافذة المنبثقة
         document.getElementById('modalClose').onclick = closePreview;
         document.getElementById('modalDownload').onclick = () => {
-            if (selectedImageIndex >= 0) downloadImage(selectedImageIndex);
+            if (selectedImageIndex >= 0) downloadImg(selectedImageIndex);
         };
         document.getElementById('modalDelete').onclick = () => {
-            if (selectedImageIndex >= 0) deleteImage(selectedImageIndex);
+            if (selectedImageIndex >= 0) deleteImg(selectedImageIndex);
         };
-        previewModal.onclick = (e) => {
-            if (e.target === previewModal) closePreview();
+        document.getElementById('previewModal').onclick = (e) => {
+            if (e.target === e.currentTarget) closePreview();
         };
         
-        // اختصارات لوحة المفاتيح
         document.addEventListener('keydown', (e) => {
             if (e.code === 'Space' && isCameraActive) {
                 e.preventDefault();
                 captureImage();
-            } else if (e.key === 'ArrowLeft') {
-                rotateVideo(-1);
-            } else if (e.key === 'ArrowRight') {
-                rotateVideo(1);
-            } else if (e.key === 'Escape') {
-                closePreview();
             }
         });
         
         // التهيئة
         window.onload = () => {
+            checkSecurity();
             loadSavedImages();
-            log('جاهز للاستخدام - اضغط زر التشغيل', 'info');
-        };
-        
-        // تنظيف عند إغلاق الصفحة
-        window.onbeforeunload = () => {
-            stopCamera();
+            log('التطبيق جاهز. اضغط "السماح بالوصول" للبدء', 'info');
         };
     </script>
 </body>
